@@ -55,39 +55,29 @@ function App() {
           </div>
         </header>
 
-        <div className="photo-canvas" aria-hidden="true">
-          <div className="main-photo">
-            <img src={afinlabGroup} alt="" />
-          </div>
-          <div className="second-photo">
-            <img src={gestionGroup} alt="" />
-          </div>
-          <div className="photo-label label-one">
-            <span>01</span> AFINLAB
-          </div>
-          <div className="photo-label label-two">
-            <span>02</span> Gestión &amp; Liderazgo
-          </div>
+        <div className="photo-canvas">
+          <img
+            src={afinlabGroup}
+            alt="Integrantes del semillero AFINLAB"
+          />
         </div>
 
-        <div className="organic-line line-one" />
-        <div className="organic-line line-two" />
-        <div className="leaf-sketch"><Icon name="leaf" size={53} /></div>
-        <div className="dot-grid" aria-hidden="true">
-          {Array.from({ length: 16 }).map((_, index) => <i key={index} />)}
+        <div className="hero-wash" />
+        <div className="cane-decoration" aria-hidden="true">
+          <i /><i /><i /><i />
         </div>
 
         <div className="hero-copy">
           <span className="eyebrow">Encuentro académico empresarial</span>
           <h1>
             Conectar ideas.
-            <span>Transformar el sector.</span>
+            <span>Transformar el</span>
+            <span>sector azucarero.</span>
           </h1>
           <div className="title-swoosh" />
           <p>
-            Una experiencia de <strong>benchmarking</strong> para compartir
-            buenas prácticas, ampliar perspectivas e impulsar la innovación en
-            el sector azucarero.
+            Un encuentro para compartir prácticas, ampliar perspectivas e
+            impulsar nuevas oportunidades para el sector azucarero.
           </p>
           <button className="primary-cta" onClick={() => scrollToSection("#encuentro")}>
             Explorar el encuentro <Icon name="arrow" />
@@ -95,28 +85,20 @@ function App() {
         </div>
 
         <div className="info-bar" id="semilleros">
-          <div className="info-item logo-item">
+          <div className="info-item logo-item afinlab-item">
             <img src={afinlabLogo} alt="AFINLAB" />
-            <span><small>Semillero</small><strong>AFINLAB</strong></span>
+            <span><small>Aliado académico</small><strong>AFINLAB</strong></span>
           </div>
           <div className="info-divider" />
           <div className="info-item logo-item gestion-item">
             <img src={gestionLogo} alt="Gestión y Liderazgo" />
-            <span><small>Semillero</small><strong>Gestión &amp; Liderazgo</strong></span>
+            <span><small>Aliado estratégico</small><strong>Gestión &amp; Liderazgo</strong></span>
           </div>
           <div className="info-divider" />
           <div className="info-item">
             <span className="info-icon"><Icon name="calendar" /></span>
             <span><small>Edición especial</small><strong>Encuentro 2025</strong></span>
           </div>
-          <div className="info-divider" />
-          <div className="info-item">
-            <span className="info-icon"><Icon name="people" /></span>
-            <span><small>Enfoque</small><strong>Colaboración empresarial</strong></span>
-          </div>
-          <button className="bar-button" onClick={() => scrollToSection("#encuentro")}>
-            Conocer más <Icon name="arrow" size={17} />
-          </button>
         </div>
       </section>
 
@@ -137,6 +119,13 @@ function App() {
             <span>Estrategia</span>
             <span>Sostenibilidad</span>
           </div>
+        </div>
+        <div className="second-group">
+          <img
+            src={gestionGroup}
+            alt="Integrantes del semillero Gestión y Liderazgo"
+          />
+          <span>Gestión &amp; Liderazgo</span>
         </div>
       </section>
     </main>
