@@ -1,5 +1,5 @@
+import Benchmarking from "./benchmarking/Benchmarking"
 import afinlabGroup from "./assets/uploads/ddf74a6e-8365-41a7-87f3-b41a33687437.png"
-import gestionGroup from "./assets/uploads/70ab8150-c094-4162-aaba-384936831eea.png"
 import afinlabLogo from "./assets/uploads/54d836c1-b60a-4fcc-b945-fc396cd3b6ee.png"
 import gestionLogo from "./assets/uploads/35099542-27ab-4f6f-9b78-28995a4f9cbd.png"
 
@@ -44,9 +44,8 @@ function App() {
 
           <nav aria-label="Navegación principal">
             <a className="active" href="#inicio">Inicio</a>
-            <a href="#encuentro">El encuentro</a>
+            <a href="#benchmarking">Benchmarking</a>
             <a href="#semilleros">Semilleros</a>
-            <a href="#proposito">Propósito</a>
           </nav>
 
           <div className="nav-actions">
@@ -79,8 +78,8 @@ function App() {
             Un encuentro para compartir prácticas, ampliar perspectivas e
             impulsar nuevas oportunidades para el sector azucarero.
           </p>
-          <button className="primary-cta" onClick={() => scrollToSection("#encuentro")}>
-            Explorar el encuentro <Icon name="arrow" />
+          <button className="primary-cta" onClick={() => scrollToSection("#benchmarking")}>
+            Explorar el benchmarking <Icon name="arrow" />
           </button>
         </div>
 
@@ -102,32 +101,7 @@ function App() {
         </div>
       </section>
 
-      <section className="intro-section" id="encuentro">
-        <div className="intro-number">01</div>
-        <div className="intro-heading">
-          <span>El encuentro</span>
-          <h2>Aprender de otros<br />para avanzar juntos.</h2>
-        </div>
-        <div className="intro-copy" id="proposito">
-          <p>
-            Reunimos investigación, liderazgo y visión estratégica para
-            identificar referentes, contrastar experiencias y generar
-            propuestas de valor para la agroindustria.
-          </p>
-          <div className="pill-row">
-            <span>Innovación</span>
-            <span>Estrategia</span>
-            <span>Sostenibilidad</span>
-          </div>
-        </div>
-        <div className="second-group">
-          <img
-            src={gestionGroup}
-            alt="Integrantes del semillero Gestión y Liderazgo"
-          />
-          <span>Gestión &amp; Liderazgo</span>
-        </div>
-      </section>
+      <Benchmarking />
     </main>
   )
 }

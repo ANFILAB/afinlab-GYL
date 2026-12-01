@@ -317,3 +317,45 @@ img { max-width: 100%; display: block; }
   .photo-canvas { top: 450px; }
   .hero-copy { top: 112px; }
 }
+
+/* Benchmarking */
+.bm-section { position: relative; overflow: hidden; padding: 96px 6vw 120px; background: var(--cream); font-family: "DM Sans", sans-serif; }
+.bm-section::before { content: ""; position: absolute; top: -260px; right: -180px; width: 620px; height: 620px; border-radius: 50%; border: 2px solid var(--orange); opacity: .85; pointer-events: none; }
+.bm-section::after { content: ""; position: absolute; bottom: -150px; left: -130px; width: 330px; height: 330px; border-radius: 50%; background: #9aaa9a; opacity: .55; pointer-events: none; }
+.bm-chapter { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
+.bm-chapter + .bm-chapter { margin-top: 88px; }
+.bm-head { margin-bottom: 22px; }
+.bm-head span { display: inline-block; position: relative; padding-bottom: 8px; color: var(--orange); font: 800 14px "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.bm-head span::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; border-radius: 3px; background: var(--orange); }
+.bm-head h2 { margin: 10px 0 0; font: 800 clamp(38px, 5vw, 64px)/1.05 "Manrope", sans-serif; letter-spacing: -.03em; color: var(--green-dark); }
+.bm-card { background: #fff; border-radius: 28px; padding: 34px 38px 28px; box-shadow: 0 10px 40px rgba(9, 43, 35, .07); }
+.bm-card + .bm-card { margin-top: 28px; }
+.bm-card h3 { margin: 0 0 10px; font: 700 clamp(21px, 2.3vw, 30px)/1.2 "Manrope", sans-serif; letter-spacing: -.015em; color: var(--green-dark); }
+.bm-sub { margin: 0 0 14px; color: var(--green); font-size: 15px; font-weight: 500; }
+.bm-formula { margin: 0 0 6px; color: #5d6a63; font-size: 13px; }
+.bm-note { margin: 18px 0 0; color: #7b867f; font-size: 12px; line-height: 1.5; }
+.bm-card .recharts-text, .bm-card .recharts-cartesian-axis-tick-value { font-family: "DM Sans", sans-serif; fill: #3d4a43; font-size: 13px; }
+.bm-card .recharts-legend-item-text { color: #2f3b35 !important; font-size: 14px; }
+.bm-tip { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 0; border-radius: 14px; padding: 12px 16px; font: 500 13px "DM Sans", sans-serif; box-shadow: 0 8px 28px rgba(9, 43, 35, .16); }
+.bm-tip strong { font-family: "Manrope", sans-serif; color: var(--green-dark); }
+.bm-tip small { color: #6b766f; }
+.bm-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.bm-tabs button { border: 1px solid #d5ddd7; background: #fff; border-radius: 999px; padding: 7px 18px; cursor: pointer; color: var(--green-dark); font: 600 14px "DM Sans", sans-serif; transition: .2s; }
+.bm-tabs button:hover { border-color: var(--green); }
+.bm-tabs button.on { background: var(--green); color: #fff; border-color: var(--green); }
+.bm-cols, .bm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.bm-cols { margin-bottom: 10px; text-align: center; font: 800 13px "Manrope", sans-serif; letter-spacing: .08em; }
+.bm-cols span:first-child { color: var(--green); } .bm-cols span:last-child { color: #a8532b; }
+.bm-pair { margin-bottom: 14px; }
+.bm-box { border-radius: 16px; padding: 20px 24px; transition: transform .2s, box-shadow .2s; }
+.bm-box:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(9, 43, 35, .1); }
+.bm-box h4 { margin: 0 0 10px; font: 800 15px "Manrope", sans-serif; letter-spacing: .04em; }
+.bm-box h4 span { font-weight: 600; }
+.bm-sector { background: #e3e8e3; color: var(--green); }
+.bm-laredo { background: #e4e6e3; color: #4f6468; }
+.bm-coazucar { background: #f0e3da; color: #a8532b; }
+.bm-vacio { background: #f4f3ee; display: flex; align-items: center; justify-content: center; color: #9a9c96; font-size: 28px; }
+.bm-row { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 14px; }
+.bm-row span { color: #666b66; } .bm-row b { color: #1f2a25; text-align: right; font-weight: 700; } .bm-row em { font-weight: 500; font-style: normal; }
+.bm-vuelco { margin: 20px 0 0; font-size: 15px; color: #1f2a25; }
+@media (max-width: 720px) { .bm-cols, .bm-pair { grid-template-columns: 1fr; } .bm-cols { display: none; } .bm-section { padding: 64px 4vw 80px; } .bm-card { padding: 22px 18px; border-radius: 22px; } }
