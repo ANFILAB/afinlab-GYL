@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { n } from "./shared"
 import {
   Bar, CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer,
   Tooltip, XAxis, YAxis,
@@ -19,7 +20,6 @@ const SERIES = [
   { k: "ben", name: "(−) Beneficios y provisiones", color: "#6f7f86" },
 ] as const
 
-const n = (v: number) => Math.round(v).toLocaleString("es-PE")
 
 type TP = { active?: boolean; label?: number; payload?: { payload: Record<string, number> }[] }
 function Tip({ active, label, payload }: TP) {

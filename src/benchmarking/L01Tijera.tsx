@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { n } from "./shared"
 import {
   CartesianGrid, Legend, Line, LineChart, ReferenceDot, ResponsiveContainer,
   Tooltip, XAxis, YAxis,
@@ -22,7 +23,7 @@ const L01 = [
 
 const GREEN = "#07523d"
 const BROWN = "#a8532b"
-const fmt = (n: number) => `S/ ${Math.round(n).toLocaleString("es-PE")}`
+const fmt = (v: number) => `S/ ${n(Math.round(v))}`
 
 type TipProps = { active?: boolean; label?: number; payload?: { payload: { fm: number; nof: number } }[] }
 
