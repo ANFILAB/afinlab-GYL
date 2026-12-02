@@ -1,4 +1,5 @@
-import Benchmarking from "./benchmarking/Benchmarking"
+import { useEffect, useState } from "react"
+import BenchmarkingPage from "./BenchmarkingPage"
 import afinlabGroup from "./assets/uploads/ddf74a6e-8365-41a7-87f3-b41a33687437.png"
 import afinlabLogo from "./assets/uploads/54d836c1-b60a-4fcc-b945-fc396cd3b6ee.png"
 import gestionLogo from "./assets/uploads/35099542-27ab-4f6f-9b78-28995a4f9cbd.png"
@@ -26,7 +27,7 @@ function scrollToSection(id: string) {
   document.querySelector(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
-function App() {
+function Home() {
   return (
     <main className="site-shell">
       <section className="hero" id="inicio">
@@ -44,7 +45,7 @@ function App() {
 
           <nav aria-label="Navegación principal">
             <a className="active" href="#inicio">Inicio</a>
-            <a href="#benchmarking">Benchmarking</a>
+            <a href="#/benchmarking" target="_blank" rel="noopener noreferrer">Benchmarking</a>
             <a href="#semilleros">Semilleros</a>
           </nav>
 
@@ -78,7 +79,7 @@ function App() {
             Un encuentro para compartir prácticas, ampliar perspectivas e
             impulsar nuevas oportunidades para el sector azucarero.
           </p>
-          <button className="primary-cta" onClick={() => scrollToSection("#benchmarking")}>
+          <button className="primary-cta" onClick={() => window.open("#/benchmarking", "_blank", "noopener")}>
             Explorar el benchmarking <Icon name="arrow" />
           </button>
         </div>
@@ -101,9 +102,23 @@ function App() {
         </div>
       </section>
 
-      <Benchmarking />
     </main>
   )
+}
+
+function useHashRoute() {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const on = () => { setHash(window.location.hash); window.scrollTo(0, 0) }
+    window.addEventListener("hashchange", on)
+    return () => window.removeEventListener("hashchange", on)
+  }, [])
+  return hash
+}
+
+function App() {
+  const hash = useHashRoute()
+  return hash === "#/benchmarking" ? <BenchmarkingPage /> : <Home />
 }
 
 export default App
