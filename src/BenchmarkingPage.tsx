@@ -1,19 +1,18 @@
 import { useEffect } from "react"
+import type { ReactNode } from "react"
 import Benchmarking from "./benchmarking/Benchmarking"
-import afinlabLogo from "./assets/uploads/54d836c1-b60a-4fcc-b945-fc396cd3b6ee.png"
 
-export default function BenchmarkingPage() {
+/* Benchmarking como una pestaña más del sitio: misma pestaña del navegador y mismo menú
+   (que App.tsx pasa en `nav`), fijo arriba al hacer scroll. */
+export default function BenchmarkingPage({ nav }: { nav: ReactNode }) {
   useEffect(() => {
     const prev = document.title
     document.title = "Benchmarking · AFINLAB"
     return () => { document.title = prev }
   }, [])
   return (
-    <main className="bm-page">
-      <header className="bm-topbar">
-        <img src={afinlabLogo} alt="AFINLAB" />
-        <a href="#/">← Volver al sitio</a>
-      </header>
+    <main className="site-shell bm-shell">
+      <div className="bm-nav">{nav}</div>
       <Benchmarking />
     </main>
   )

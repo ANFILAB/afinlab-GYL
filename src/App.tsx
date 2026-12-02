@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import BenchmarkingPage from "./BenchmarkingPage"
+import benchmarkingLogo from "./assets/logo-benchmarking.png"
 import afinlabGroup from "./assets/uploads/ddf74a6e-8365-41a7-87f3-b41a33687437.png"
 import afinlabLogo from "./assets/uploads/54d836c1-b60a-4fcc-b945-fc396cd3b6ee.png"
 import gestionLogo from "./assets/uploads/35099542-27ab-4f6f-9b78-28995a4f9cbd.png"
@@ -27,33 +28,27 @@ function scrollToSection(id: string) {
   document.querySelector(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
+function Navbar({ active }: { active: "inicio" | "benchmarking" }) {
+  return (
+    <header className="navbar">
+      <a className="brand" href="#inicio" aria-label="Benchmarking · Edición especial">
+        <img src={benchmarkingLogo} alt="Benchmarking · Edición especial" style={{ height: 64, width: "auto" }} />
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <a className={active === "inicio" ? "active" : undefined} href="#inicio">Inicio</a>
+        <a className={active === "benchmarking" ? "active" : undefined} href="#/benchmarking">Benchmarking</a>
+        <a href="#semilleros">Semilleros</a>
+      </nav>
+    </header>
+  )
+}
+
 function Home() {
   return (
     <main className="site-shell">
       <section className="hero" id="inicio">
-        <header className="navbar">
-          <a className="brand" href="#inicio">
-            <span className="brand-symbol">
-              <span />
-              <Icon name="leaf" size={27} />
-            </span>
-            <span className="brand-copy">
-              <strong>Benchmarking</strong>
-              <small>Sector azucarero</small>
-            </span>
-          </a>
-
-          <nav aria-label="Navegación principal">
-            <a className="active" href="#inicio">Inicio</a>
-            <a href="#/benchmarking" target="_blank" rel="noopener noreferrer">Benchmarking</a>
-            <a href="#semilleros">Semilleros</a>
-          </nav>
-
-          <div className="nav-actions">
-            <button aria-label="Buscar"><Icon name="search" /></button>
-            <button aria-label="Abrir menú"><Icon name="menu" /></button>
-          </div>
-        </header>
+        <Navbar active="inicio" />
 
         <div className="photo-canvas">
           <img
@@ -79,7 +74,7 @@ function Home() {
             Un encuentro para compartir prácticas, ampliar perspectivas e
             impulsar nuevas oportunidades para el sector azucarero.
           </p>
-          <button className="primary-cta" onClick={() => window.open("#/benchmarking", "_blank", "noopener")}>
+          <button className="primary-cta" onClick={() => { window.location.hash = "#/benchmarking" }}>
             Explorar el benchmarking <Icon name="arrow" />
           </button>
         </div>
@@ -97,7 +92,7 @@ function Home() {
           <div className="info-divider" />
           <div className="info-item">
             <span className="info-icon"><Icon name="calendar" /></span>
-            <span><small>Edición especial</small><strong>Encuentro 2025</strong></span>
+            <span><small>Edición especial</small><strong>Encuentro 2026</strong></span>
           </div>
         </div>
       </section>
@@ -118,7 +113,15 @@ function useHashRoute() {
 
 function App() {
   const hash = useHashRoute()
-  return hash === "#/benchmarking" ? <BenchmarkingPage /> : <Home />
+
+  // Si se pide "Semilleros" desde Benchmarking, se vuelve al inicio y se baja a esa sección.
+  useEffect(() => {
+    if (hash === "#semilleros") requestAnimationFrame(() => scrollToSection("#semilleros"))
+  }, [hash])
+
+  return hash === "#/benchmarking"
+    ? <BenchmarkingPage nav={<Navbar active="benchmarking" />} />
+    : <Home />
 }
 
 export default App

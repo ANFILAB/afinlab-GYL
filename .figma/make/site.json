@@ -1,7 +1,9 @@
 {
-  "description": "This platform empowers university students in a research group to access workshops on Python in finance, web development, and company analysis, integrating tools like Google Calendar and Drive for enhanced collaboration.",
+  "title": "Benchmarking · Edición especial | AFINLAB",
+  "description": "Benchmarking del sector azucarero peruano: encuentro académico empresarial de AFINLAB y Gestión & Liderazgo.",
+  "language": "es",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
