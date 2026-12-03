@@ -464,3 +464,28 @@ img { max-width: 100%; display: block; }
 .sm-copy p { margin: 0; color: #4b5852; font-size: clamp(15px, 1.15vw, 17.5px); line-height: 1.6; }
 .sm-lema { display: flex; flex-direction: column; gap: 2px; } .sm-lema b { font: 800 13px "Manrope", sans-serif; letter-spacing: .1em; color: var(--orange); } .sm-lema span { font: 800 clamp(20px, 1.9vw, 26px) "Manrope", sans-serif; color: var(--green); letter-spacing: -.02em; }
 @media (max-width: 860px) { .sm-card { grid-template-columns: 1fr; } .sm-rev .sm-photo { order: 0; } .sm-photo { min-height: 240px; aspect-ratio: 4 / 3; } .sm-section { padding: 48px 5vw 80px; } }
+
+/* Preguntas del público */
+.pq-section { position: relative; overflow: hidden; padding: 72px 6vw 110px; background: var(--cream); font-family: "DM Sans", sans-serif; min-height: 70vh; }
+.pq-section::before { content: ""; position: absolute; top: -260px; right: -180px; width: 560px; height: 560px; border-radius: 50%; border: 2px solid var(--orange); opacity: .8; pointer-events: none; }
+.pq-head, .pq-grid { position: relative; z-index: 1; max-width: 1120px; margin-left: auto; margin-right: auto; }
+.pq-head { margin-bottom: 30px; }
+.pq-head span { display: inline-block; position: relative; padding-bottom: 8px; color: var(--orange); font: 800 14px "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.pq-head span::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; border-radius: 3px; background: var(--orange); }
+.pq-head h1 { margin: 10px 0 8px; font: 800 clamp(32px, 4.4vw, 56px)/1.08 "Manrope", sans-serif; letter-spacing: -.03em; color: var(--green-dark); }
+.pq-head p { margin: 0; color: #4b5852; font-size: clamp(15px, 1.3vw, 19px); }
+.pq-grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; align-items: start; }
+.pq-qr-card { background: #fff; border-radius: 28px; padding: 28px 24px; box-shadow: 0 10px 40px rgba(9, 43, 35, .07); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; position: sticky; top: 110px; }
+.pq-qr-card img { width: 100%; max-width: 240px; height: auto; display: block; }
+.pq-qr-card b { font: 800 17px "Manrope", sans-serif; color: var(--green-dark); }
+.pq-qr-card small { color: #5d6a63; font-size: 13px; }
+.pq-qr-card button, .pq-overlay-card button { margin-top: 6px; border: 1px solid #cfd8d2; background: #fff; color: var(--green); border-radius: 999px; padding: 9px 18px; font: 700 14px "DM Sans", sans-serif; cursor: pointer; transition: .2s; }
+.pq-qr-card button:hover, .pq-overlay-card button:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.pq-form { background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 10px 40px rgba(9, 43, 35, .07); }
+.pq-form iframe { width: 100%; height: 780px; border: 0; display: block; }
+.pq-overlay { position: fixed; inset: 0; z-index: 100; background: rgba(9, 43, 35, .88); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pq-overlay-card { background: #fff; border-radius: 32px; padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; max-height: 100%; }
+.pq-overlay-card h2 { margin: 0; font: 800 clamp(26px, 3.6vw, 48px) "Manrope", sans-serif; color: var(--green-dark); letter-spacing: -.02em; }
+.pq-overlay-card img { width: min(62vh, 80vw); height: auto; }
+.pq-overlay-card p { margin: 0; font: 600 clamp(16px, 1.8vw, 24px) "DM Sans", sans-serif; color: #4b5852; }
+@media (max-width: 860px) { .pq-grid { grid-template-columns: 1fr; } .pq-qr-card { position: static; } .pq-section { padding: 48px 5vw 80px; } .pq-form iframe { height: 700px; } }

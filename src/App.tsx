@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import BenchmarkingPage from "./BenchmarkingPage"
 import SemillerosPage from "./SemillerosPage"
+import PreguntasPage from "./PreguntasPage"
 import benchmarkingLogo from "./assets/logo-benchmarking.png"
 import afinlabGroup from "./assets/uploads/ddf74a6e-8365-41a7-87f3-b41a33687437.png"
 import afinlabLogo from "./assets/uploads/54d836c1-b60a-4fcc-b945-fc396cd3b6ee.png"
@@ -29,7 +30,7 @@ function scrollToSection(id: string) {
   document.querySelector(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
-function Navbar({ active }: { active: "inicio" | "benchmarking" | "semilleros" }) {
+function Navbar({ active }: { active: "inicio" | "benchmarking" | "semilleros" | "preguntas" }) {
   return (
     <header className="navbar">
       <a className="brand" href="#inicio" aria-label="Benchmarking · Edición especial">
@@ -40,6 +41,7 @@ function Navbar({ active }: { active: "inicio" | "benchmarking" | "semilleros" }
         <a className={active === "inicio" ? "active" : undefined} href="#inicio">Inicio</a>
         <a className={active === "benchmarking" ? "active" : undefined} href="#/benchmarking">Benchmarking</a>
         <a className={active === "semilleros" ? "active" : undefined} href="#/semilleros">Semilleros</a>
+        <a className={active === "preguntas" ? "active" : undefined} href="#/preguntas">Preguntas</a>
       </nav>
     </header>
   )
@@ -117,6 +119,7 @@ function App() {
 
   if (hash === "#/benchmarking") return <BenchmarkingPage nav={<Navbar active="benchmarking" />} />
   if (hash === "#/semilleros") return <SemillerosPage nav={<Navbar active="semilleros" />} />
+  if (hash === "#/preguntas") return <PreguntasPage nav={<Navbar active="preguntas" />} />
   return <Home />
 }
 
