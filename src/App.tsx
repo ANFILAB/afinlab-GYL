@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import BenchmarkingPage from "./BenchmarkingPage"
+import SemillerosPage from "./SemillerosPage"
 import benchmarkingLogo from "./assets/logo-benchmarking.png"
 import afinlabGroup from "./assets/uploads/ddf74a6e-8365-41a7-87f3-b41a33687437.png"
 import afinlabLogo from "./assets/uploads/54d836c1-b60a-4fcc-b945-fc396cd3b6ee.png"
@@ -28,7 +29,7 @@ function scrollToSection(id: string) {
   document.querySelector(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
-function Navbar({ active }: { active: "inicio" | "benchmarking" }) {
+function Navbar({ active }: { active: "inicio" | "benchmarking" | "semilleros" }) {
   return (
     <header className="navbar">
       <a className="brand" href="#inicio" aria-label="Benchmarking · Edición especial">
@@ -38,7 +39,7 @@ function Navbar({ active }: { active: "inicio" | "benchmarking" }) {
       <nav aria-label="Navegación principal">
         <a className={active === "inicio" ? "active" : undefined} href="#inicio">Inicio</a>
         <a className={active === "benchmarking" ? "active" : undefined} href="#/benchmarking">Benchmarking</a>
-        <a href="#semilleros">Semilleros</a>
+        <a className={active === "semilleros" ? "active" : undefined} href="#/semilleros">Semilleros</a>
       </nav>
     </header>
   )
@@ -114,14 +115,9 @@ function useHashRoute() {
 function App() {
   const hash = useHashRoute()
 
-  // Si se pide "Semilleros" desde Benchmarking, se vuelve al inicio y se baja a esa sección.
-  useEffect(() => {
-    if (hash === "#semilleros") requestAnimationFrame(() => scrollToSection("#semilleros"))
-  }, [hash])
-
-  return hash === "#/benchmarking"
-    ? <BenchmarkingPage nav={<Navbar active="benchmarking" />} />
-    : <Home />
+  if (hash === "#/benchmarking") return <BenchmarkingPage nav={<Navbar active="benchmarking" />} />
+  if (hash === "#/semilleros") return <SemillerosPage nav={<Navbar active="semilleros" />} />
+  return <Home />
 }
 
 export default App

@@ -15,6 +15,21 @@ const LIQ = [
   { e: "Laredo", v: 1.18, c: C.blue, t: "sin evento diferencial documentado" },
   { e: "Paramonga", v: 0.94, c: "#b0643a", t: "sostuvo el canal minorista por cercanía a Lima" },
 ]
+function Tick({ x, y, payload }: { x?: number; y?: number; payload?: { value: string } }) {
+  const words = String(payload?.value ?? "").split(" ")
+  const lines: string[] = []
+  for (const w of words) {
+    const last = lines[lines.length - 1]
+    if (last && (last + " " + w).length <= 15) lines[lines.length - 1] = last + " " + w
+    else lines.push(w)
+  }
+  return (
+    <text x={x} y={(y ?? 0) + 14} textAnchor="middle" fontSize={12} fill="#3d4a43">
+      {lines.map((l, i) => <tspan key={i} x={x} dy={i === 0 ? 0 : 14}>{l}</tspan>)}
+    </text>
+  )
+}
+
 const Tip = makeTip((d) => (<><strong>{d.k}</strong><span>{d.t}</span></>))
 
 export default function E2Pandemia() {
@@ -23,10 +38,10 @@ export default function E2Pandemia() {
   return (
     <div>
       <p className="bm-formula">2020: la industria fue clasificada como productora de bienes esenciales y operó sin interrupción</p>
-      <ResponsiveContainer width="100%" height={250}>
-        <BarChart data={TOP} margin={{ top: 28, right: 20, bottom: 4, left: 20 }}>
-          <XAxis dataKey="k" tickLine={false} interval={0} />
-          <YAxis hide domain={[-30, 240]} />
+      <ResponsiveContainer width="100%" height={320}>
+        <BarChart data={TOP} margin={{ top: 34, right: 12, bottom: 4, left: 12 }}>
+          <XAxis dataKey="k" tickLine={false} interval={0} height={64} tick={<Tick />} />
+          <YAxis hide domain={[-60, 240]} />
           <Tooltip content={<Tip />} cursor={{ fill: "rgba(9,43,35,.05)" }} />
           <ReferenceLine y={0} stroke="#3b4540" />
           <Bar dataKey="v" radius={6} maxBarSize={110} animationDuration={900}>

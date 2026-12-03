@@ -25,15 +25,18 @@ function Panel({ k, titulo, sub, color }: { k: "v17" | "v23"; titulo: string; su
       <ResponsiveContainer width="100%" height={300}>
         <BarChart data={A} layout="vertical" margin={{ top: 4, right: 56, bottom: 4, left: 4 }}>
           <XAxis type="number" domain={[-55, 25]} ticks={[-50, -40, -30, -20, -10, 0, 10, 20]} tickFormatter={(v) => sg(v)+"%"} />
-          <YAxis type="category" dataKey="e" width={92} tickLine={false} />
+          <YAxis type="category" dataKey="e" width={84} tickLine={false} tick={{ fontSize: 12 }} />
           <Tooltip content={<Tip />} cursor={{ fill: "rgba(9,43,35,.05)" }} />
           <ReferenceLine x={0} stroke="#3b4540" />
           <Bar dataKey={k} radius={4} animationDuration={900}>
             {A.map((d) => <Cell key={d.e} fill={d[k] < 0 ? C.rust : C.green} />)}
             <LabelList dataKey={k} content={(p: any) => {
               const v = Number(p.value), x0 = Math.min(p.x, p.x + p.width), x1 = Math.max(p.x, p.x + p.width)
+              const dentro = v < -15
+              const x = dentro ? x0 + 8 : v < 0 ? x0 - 6 : x1 + 6
+              const anchor = dentro ? "start" : v < 0 ? "end" : "start"
               return (
-                <text x={v < 0 ? x0 - 6 : x1 + 6} y={p.y + p.height / 2 + 4} textAnchor={v < 0 ? "end" : "start"} fontSize={13} fontWeight={700} fill="#2c332f">
+                <text x={x} y={p.y + p.height / 2 + 4} textAnchor={anchor} fontSize={13} fontWeight={700} fill={dentro ? "#fff" : "#2c332f"}>
                   {sg(v, 2) + "%"}
                 </text>
               )

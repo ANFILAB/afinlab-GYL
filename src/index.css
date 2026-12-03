@@ -442,3 +442,25 @@ img { max-width: 100%; display: block; }
   .hero-copy > p { width: clamp(450px, 26vw, 620px); font-size: clamp(19px, 1.15vw, 24px); }
   .primary-cta { width: clamp(308px, 17vw, 380px); height: clamp(65px, 3.6vw, 78px); font-size: clamp(18px, 1vw, 21px); }
 }
+/* Semilleros */
+.sm-section { position: relative; overflow: hidden; padding: 72px 6vw 110px; background: var(--cream); font-family: "DM Sans", sans-serif; }
+.sm-section::before { content: ""; position: absolute; top: -260px; right: -180px; width: 560px; height: 560px; border-radius: 50%; border: 2px solid var(--orange); opacity: .8; pointer-events: none; }
+.sm-head, .sm-card { position: relative; z-index: 1; max-width: 1120px; margin-left: auto; margin-right: auto; }
+.sm-head { margin-bottom: 34px; }
+.sm-head span { display: inline-block; position: relative; padding-bottom: 8px; color: var(--orange); font: 800 14px "Manrope", sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.sm-head span::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; border-radius: 3px; background: var(--orange); }
+.sm-head h1 { margin: 10px 0 0; font: 800 clamp(32px, 4.4vw, 56px)/1.08 "Manrope", sans-serif; letter-spacing: -.03em; color: var(--green-dark); max-width: 760px; }
+.sm-card { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; background: #fff; border-radius: 28px; overflow: hidden; box-shadow: 0 10px 40px rgba(9, 43, 35, .07); }
+.sm-card + .sm-card { margin-top: 30px; }
+.sm-rev .sm-photo { order: 2; }
+.sm-photo { min-height: 340px; }
+.sm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.sm-card:hover .sm-photo img { transform: scale(1.03); }
+.sm-copy { padding: clamp(26px, 3.2vw, 46px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.sm-tag { display: flex; align-items: center; gap: 12px; } .sm-tag img { height: 48px; width: auto; border-radius: 50%; } .sm-section .sm-rev .sm-tag img { border-radius: 0; }
+.sm-tag small { font: 800 12px "Manrope", sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #7e8888; }
+.sm-copy h2 { margin: 0; font: 800 clamp(24px, 2.5vw, 34px)/1.15 "Manrope", sans-serif; letter-spacing: -.02em; color: var(--green-dark); }
+.sm-copy h2 em { display: block; margin-top: 4px; font: 600 clamp(15px, 1.4vw, 19px) "DM Sans", sans-serif; letter-spacing: 0; color: var(--green); font-style: normal; }
+.sm-copy p { margin: 0; color: #4b5852; font-size: clamp(15px, 1.15vw, 17.5px); line-height: 1.6; }
+.sm-lema { display: flex; flex-direction: column; gap: 2px; } .sm-lema b { font: 800 13px "Manrope", sans-serif; letter-spacing: .1em; color: var(--orange); } .sm-lema span { font: 800 clamp(20px, 1.9vw, 26px) "Manrope", sans-serif; color: var(--green); letter-spacing: -.02em; }
+@media (max-width: 860px) { .sm-card { grid-template-columns: 1fr; } .sm-rev .sm-photo { order: 0; } .sm-photo { min-height: 240px; aspect-ratio: 4 / 3; } .sm-section { padding: 48px 5vw 80px; } }

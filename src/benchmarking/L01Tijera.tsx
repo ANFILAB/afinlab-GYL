@@ -8,17 +8,17 @@ import {
 /* L01 · La tijera. Valores leídos de las coordenadas vectoriales del PDF (S/ miles).
    La brecha (PTN) de 2017, 2018, 2021 y 2025 coincide con las etiquetas de la lámina. */
 const L01 = [
-  { anio: 2015, fm: 444000, nof: 402000 },
-  { anio: 2016, fm: 545000, nof: 482000 },
-  { anio: 2017, fm: 460000, nof: 491000 },
-  { anio: 2018, fm: 368000, nof: 502000 },
-  { anio: 2019, fm: 424000, nof: 432000 },
-  { anio: 2020, fm: 432000, nof: 441000 },
-  { anio: 2021, fm: 578000, nof: 485000 },
-  { anio: 2022, fm: 545000, nof: 585000 },
-  { anio: 2023, fm: 409000, nof: 614000 },
-  { anio: 2024, fm: 224000, nof: 644000 },
-  { anio: 2025, fm: -61000, nof: 703000 },
+  { anio: 2015, fm: 444355, nof: 402103 },
+  { anio: 2016, fm: 544650, nof: 481758 },
+  { anio: 2017, fm: 459899, nof: 491143 },
+  { anio: 2018, fm: 367772, nof: 502175 },
+  { anio: 2019, fm: 423710, nof: 431919 },
+  { anio: 2020, fm: 432421, nof: 440519 },
+  { anio: 2021, fm: 578152, nof: 484616 },
+  { anio: 2022, fm: 544995, nof: 584514 },
+  { anio: 2023, fm: 408655, nof: 614307 },
+  { anio: 2024, fm: 223930, nof: 643619 },
+  { anio: 2025, fm: -60949, nof: 703412 },
 ]
 
 const GREEN = "#07523d"
@@ -58,8 +58,8 @@ export default function L01Tijera() {
           strokeWidth={3} dot={{ r: 3 }} hide={hidden.includes("fm")} animationDuration={1400} />
         <Line dataKey="nof" name="NOF · lo que su operación necesita" stroke={BROWN}
           strokeWidth={3} dot={{ r: 3 }} hide={hidden.includes("nof")} animationDuration={1400} />
-        <ReferenceDot x={2017} y={460000} r={7} fill="none" stroke="#c0392b" strokeWidth={2} />
-        <ReferenceDot x={2025} y={-61000} r={7} fill="none" stroke="#c0392b" strokeWidth={2} />
+        <ReferenceDot x={2017} y={459899} r={7} fill="none" stroke="#c0392b" strokeWidth={2} />
+        <ReferenceDot x={2025} y={-60949} r={7} fill="none" stroke="#c0392b" strokeWidth={2} />
       </LineChart>
     </ResponsiveContainer>
   )
