@@ -1,0 +1,642 @@
+diff --git a/src/benchmarking/Benchmarking.tsx b/src/benchmarking/Benchmarking.tsx
+index 2666205..563997c 100644
+--- a/src/benchmarking/Benchmarking.tsx
++++ b/src/benchmarking/Benchmarking.tsx
+@@ -1,8 +1,5 @@
+ import type { ReactNode } from "react"
+-import L01Tijera from "./L01Tijera"
+-import L02Modelo from "./L02Modelo"
+ import L03Activo from "./L03Activo"
+-import E1Ninos from "./E1Ninos"
+ import L04Ciclo from "./L04Ciclo"
+ import L05Nof from "./L05Nof"
+ import L06Fco from "./L06Fco"
+@@ -11,15 +8,9 @@ import L08Doble from "./L08Doble"
+ import L09Desacople from "./L09Desacople"
+ import E2Pandemia from "./E2Pandemia"
+ import L10Espejismo from "./L10Espejismo"
+-import E3Detonante from "./E3Detonante"
+ import L11Caja from "./L11Caja"
+ import L12Deuda from "./L12Deuda"
+-import L13Acida from "./L13Acida"
+ import L14Pasivo from "./L14Pasivo"
+-import L15Costo from "./L15Costo"
+-import L16Roic from "./L16Roic"
+-import E4Paramonga from "./E4Paramonga"
+-import L17Refutacion from "./L17Refutacion"
+ import L18Control from "./L18Control"
+ import L19Transversal from "./L19Transversal"
+ import L20Discordancia from "./L20Discordancia"
+@@ -52,34 +43,13 @@ function Chapter({ n, titulo, children }: { n: number; titulo: string; children:
+ export default function Benchmarking() {
+   return (
+     <section className="bm-section" id="benchmarking">
+-      <Chapter n={1} titulo="La tijera">
+-        <ChartCard id="l01"
+-          titulo="En 2014 a esta industria le sobraban S/ 155 millones para financiar su operación. En 2025 le faltan 764."
+-          sub="Fondo de Maniobra y Necesidades Operativas de Fondos del sector sucroenergético, 2015–2025"
+-          nota="Círculos rojos: primer cruce (2017, PTN −31 244) y brecha de 2025 (PTN −764 361). Haz clic en la leyenda para ocultar una serie. Serie 2014 excluida: la reclasificación del activo biológico rompe la comparabilidad. Elaboración propia sobre DATABASE.md · verificado contra E3FMNOF.md.">
+-          <L01Tijera />
+-        </ChartCard>
+-      </Chapter>
+-
+-      <Chapter n={2} titulo="El capital atrapado">
+-        <ChartCard id="l02"
+-          titulo="Aquí la molienda no se detiene: el ingenio para sólo para repararse"
+-          sub="Del campo al ingreso en una empresa sucroenergética peruana"
+-          nota="Entrevista a Carlos Castro Serón, Gerente General de Perúcaña · validado en Etapa 2.">
+-          <L02Modelo />
+-        </ChartCard>
++      <Chapter n={1} titulo="Primer sistema: biológico y operativo">
+         <ChartCard id="l03"
+           titulo="Cuatro de cada diez soles del activo corriente del sector son caña que todavía está en el suelo"
+           sub="Composición del activo corriente sectorial 2025 · total S/ 1 320 971 miles"
+           nota="El activo biológico corriente es el activo más grande del sector y el menos líquido. Cuentas por cobrar, inventarios y resto se derivaron del ancho de los segmentos (≈). Elaboración propia sobre DATABASE.md.">
+           <L03Activo />
+         </ChartCard>
+-        <ChartCard id="e1"
+-          titulo="Ningún fenómeno El Niño afectó igual a las cinco empresas y el térmico de 2023 dispersó al sector 3,4 veces más que el destructivo de 2017"
+-          sub="Variación anual del activo biológico corriente por empresa"
+-          nota="Asincronía geográfica documentada: Laredo absorbió su choque en 2015, el bloque Coazúcar en 2017, y Paramonga colapsó en 2018 por precio y no por clima. Elaboración propia sobre DATABASE.md.">
+-          <E1Ninos />
+-        </ChartCard>
+         <ChartCard id="l04"
+           titulo="Nueve de cada diez días del ciclo transcurren en el campo pero la parte que el sector financia con recursos propios se multiplicó por 2,5"
+           sub="Descomposición del Ciclo de Conversión de Efectivo Ajustado, promedio sectorial"
+@@ -92,15 +62,15 @@ export default function Benchmarking() {
+           nota="2014 excluido: la reclasificación del activo biológico de no corriente a corriente rompe la comparabilidad. Definición canónica verificada 12/12 contra E3FMNOF.md. Valores en S/ miles.">
+           <L05Nof />
+         </ChartCard>
+-      </Chapter>
+-
+-      <Chapter n={3} titulo="Resultado, caja y precio">
+         <ChartCard id="l06"
+           titulo="La contrapartida: once años consecutivos de caja operativa positiva sin una sola excepción · S/ 3 271 371 miles acumulados"
+           sub="Flujo de Caja Operativo sectorial, 2015–2025"
+           nota="55 observaciones empresa-año · 4 negativas, todas entre 2015 y 2018 · ninguna desde 2019.">
+           <L06Fco />
+         </ChartCard>
++      </Chapter>
++
++      <Chapter n={2} titulo="Segundo sistema: tomador de precios internacionales">
+         <ChartCard id="l07"
+           titulo="El sector no fija su precio: subió 77 % en tres años y devolvió 28 % en los dos siguientes"
+           sub="Precio internacional del azúcar, 2020–2025"
+@@ -126,19 +96,13 @@ export default function Benchmarking() {
+         </ChartCard>
+       </Chapter>
+ 
+-      <Chapter n={4} titulo="Deuda y el espejismo de 2021">
++      <Chapter n={3} titulo="Tercer sistema: decisiones de estructura financiera">
+         <ChartCard id="l10"
+           titulo="El mejor año de capital de trabajo de toda la serie fue también el más peligroso"
+           sub="La PTN se volvió positiva porque el sector tomó deuda de corto plazo y la dejó en caja"
+           nota="En el punto exacto del ciclo monetario peruano en que el costo del dinero tocaba su mínimo histórico. Elaboración propia sobre DATABASE.md y Memorias 2021 (Etapa 2).">
+           <L10Espejismo />
+         </ChartCard>
+-        <ChartCard id="e3"
+-          titulo="En 2021 el impuesto del sector se multiplicó por 3,45 en un solo ejercicio"
+-          sub="Dos rutas regulatorias paralelas — y un escalonamiento que culmina en el peor año de la serie"
+-          nota="Un cambio regulatorio de 2021 termina de manifestarse financieramente cuatro años después, en el año de peor rentabilidad y máximo apalancamiento. Fuente: DATABASE.md y Etapa 2.">
+-          <E3Detonante />
+-        </ChartCard>
+         <ChartCard id="l11"
+           titulo="De cada 100 soles de caja operativa que produjo en once años, 87 salieron del balance hacia los accionistas"
+           sub="Flujo de Caja Operativo acumulado 2015–2025 · S/ 3 271 371 miles"
+@@ -151,42 +115,12 @@ export default function Benchmarking() {
+           nota="La deuda financiera de corto plazo se multiplicó por 14,3 desde 2014. Por la ausencia de zafra, las NOF no se liberan en ningún momento del año. Elaboración propia sobre DATABASE.md.">
+           <L12Deuda />
+         </ChartCard>
+-        <ChartCard id="l13"
+-          titulo="Y si sacamos la caña en pie, que como vimos no se liquida ningún mes del año"
+-          sub="Prueba Ácida por empresa, 2025 · dos definiciones"
+-          nota="La definición estándar gobierna todo el resto del material. Esta sensibilidad, explícitamente rotulada, aparece una sola vez. Elaboración propia sobre DATABASE.md.">
+-          <L13Acida />
+-        </ChartCard>
+         <ChartCard id="l14"
+           titulo="No cambió el nivel de la deuda: cambió su naturaleza"
+           sub="Composición del pasivo sectorial, 2014 frente a 2025"
+           nota="Un pasivo comercial se paga con la operación. Un pasivo financiero se paga con caja, en fecha y con intereses, lo diga o no el ciclo del azúcar. Elaboración propia sobre DATABASE.md.">
+           <L14Pasivo />
+         </ChartCard>
+-        <ChartCard id="l15"
+-          titulo="La deuda pasó de valer 1,7 años de caja operativa a valer 6,4 y 43 céntimos de cada sol que entra se van en intereses"
+-          sub="Gastos financieros, peso sobre el EBIT y años de caja para repagar la deuda"
+-          nota="Elaboración propia sobre DATABASE.md; ratios de FCO calculados solo para los ejercicios publicados en E3CCEFCO.md.">
+-          <L15Costo />
+-        </ChartCard>
+-      </Chapter>
+-
+-      <Chapter n={5} titulo="Valor y pruebas">
+-        <ChartCard id="l16"
+-          titulo="Atravesó el mejor ciclo de precios en décadas y destruyó S/ 422 559 miles de valor económico"
+-          sub="EVA positivo en solo 6 de 12 ejercicios · ROIC agregado entre 1,34 % (2018) y 11,89 % (2022)"
+-          nota="Fuente: E3ROICEVA.md.">
+-          <L16Roic />
+-        </ChartCard>
+-        <ChartCard id="e4"
+-          titulo="El ROIC de Paramonga no cayó porque operara peor: cayó porque su denominador creció 157 % sin que creciera su capacidad"
+-          nota="Las Memorias 2021 y 2022 atribuyen textualmente el incremento patrimonial de S/ 240 773 y S/ 262 703 miles al «Resultado de la Revaluación de nuestros terrenos agrícolas». Ese Excedente —S/ 768 828 miles, el 22,3 % del patrimonio sectorial— es lo único que impide que el sector cierre con más deuda que patrimonio: sin él, el D/E sería 111,29 %.">
+-          <E4Paramonga />
+-        </ChartCard>
+-        <ChartCard id="l17"
+-          titulo="¿Y si nos equivocamos?">
+-          <L17Refutacion />
+-        </ChartCard>
+         <ChartCard id="l18"
+           titulo="Dos choques de naturaleza distinta produjeron el mismo daño operativo — y consecuencias financieras incomparables"
+           sub="2017 fue un choque físico de oferta; 2025, una reversión de precios de origen global. Lo idéntico no es la causa: es el daño."
+diff --git a/src/benchmarking/E1Ninos.tsx b/src/benchmarking/E1Ninos.tsx
+deleted file mode 100644
+index 9881262..0000000
+--- a/src/benchmarking/E1Ninos.tsx
++++ /dev/null
+@@ -1,58 +0,0 @@
+-import { Bar, BarChart, Cell, LabelList, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+-import { C, makeTip, sg } from "./shared"
+-
+-/* E1 · Variación anual del activo biológico corriente por empresa (%). Valores de las etiquetas de la lámina. */
+-const A = [
+-  { e: "Laredo", v17: -0.27, v23: 17.6 },
+-  { e: "San Jacinto", v17: -3.47, v23: 10.91 },
+-  { e: "Cartavio", v17: 4.62, v23: 8.86 },
+-  { e: "Casa Grande", v17: 11.87, v23: -0.91 },
+-  { e: "Paramonga", v17: -4.07, v23: -36.43 },
+-]
+-const Tip = makeTip((d) => (
+-  <>
+-    <strong>{d.e}</strong>
+-    <span>2017 · El Niño Costero: {sg(d.v17, 2)} %</span>
+-    <span>2023 · El Niño térmico: {sg(d.v23, 2)} %</span>
+-  </>
+-))
+-
+-function Panel({ k, titulo, sub, color }: { k: "v17" | "v23"; titulo: string; sub: string; color: string }) {
+-  return (
+-    <div>
+-      <h4 className="bm-panel-h" style={{ color }}>{titulo}</h4>
+-      <p className="bm-panel-s">{sub}</p>
+-      <ResponsiveContainer width="100%" height={300}>
+-        <BarChart data={A} layout="vertical" margin={{ top: 4, right: 56, bottom: 4, left: 4 }}>
+-          <XAxis type="number" domain={[-55, 25]} ticks={[-50, -40, -30, -20, -10, 0, 10, 20]} tickFormatter={(v) => sg(v)+"%"} />
+-          <YAxis type="category" dataKey="e" width={84} tickLine={false} tick={{ fontSize: 12 }} />
+-          <Tooltip content={<Tip />} cursor={{ fill: "rgba(9,43,35,.05)" }} />
+-          <ReferenceLine x={0} stroke="#3b4540" />
+-          <Bar dataKey={k} radius={4} animationDuration={900}>
+-            {A.map((d) => <Cell key={d.e} fill={d[k] < 0 ? C.rust : C.green} />)}
+-            <LabelList dataKey={k} content={(p: any) => {
+-              const v = Number(p.value), x0 = Math.min(p.x, p.x + p.width), x1 = Math.max(p.x, p.x + p.width)
+-              const dentro = v < -15
+-              const x = dentro ? x0 + 8 : v < 0 ? x0 - 6 : x1 + 6
+-              const anchor = dentro ? "start" : v < 0 ? "end" : "start"
+-              return (
+-                <text x={x} y={p.y + p.height / 2 + 4} textAnchor={anchor} fontSize={13} fontWeight={700} fill={dentro ? "#fff" : "#2c332f"}>
+-                  {sg(v, 2) + "%"}
+-                </text>
+-              )
+-            }} />
+-          </Bar>
+-        </BarChart>
+-      </ResponsiveContainer>
+-    </div>
+-  )
+-}
+-
+-export default function E1Ninos() {
+-  return (
+-    <div className="bm-two">
+-      <Panel k="v17" titulo="2017 · El Niño Costero" sub="choque destructivo · rango intrasectorial: 15,95 pp" color={C.green} />
+-      <Panel k="v23" titulo="2023 · El Niño térmico" sub="choque de calidad · rango intrasectorial: 54,03 pp" color={C.rust} />
+-    </div>
+-  )
+-}
+\ No newline at end of file
+diff --git a/src/benchmarking/E3Detonante.tsx b/src/benchmarking/E3Detonante.tsx
+deleted file mode 100644
+index e4ec753..0000000
+--- a/src/benchmarking/E3Detonante.tsx
++++ /dev/null
+@@ -1,39 +0,0 @@
+-import { Bar, BarChart, CartesianGrid, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+-import { C, makeTip, n } from "./shared"
+-
+-const D = [{ a: "2020", v: 37304 }, { a: "2021", v: 128825 }]
+-const Tip = makeTip((d) => (<><strong>{d.a}</strong><span>Impuesto a la renta agregado: S/ {n(d.v)} miles</span></>))
+-
+-export default function E3Detonante() {
+-  return (
+-    <div className="bm-two">
+-      <div className="bm-badge-wrap">
+-        <span className="bm-badge">× 3,45</span>
+-        <ResponsiveContainer width="100%" height={380}>
+-          <BarChart data={D} margin={{ top: 28, right: 16, bottom: 4, left: 8 }}>
+-            <CartesianGrid stroke={C.grid} vertical={false} />
+-            <XAxis dataKey="a" tickLine={false} />
+-            <YAxis domain={[0, 160000]} width={64} tickFormatter={(v) => n(v)}
+-              label={{ value: "Impuesto a la renta agregado · S/ miles", angle: -90, position: "insideLeft", offset: -4, style: { fontSize: 11 } }} />
+-            <Tooltip content={<Tip />} cursor={{ fill: "rgba(9,43,35,.05)" }} />
+-            <Bar dataKey="v" radius={[8, 8, 0, 0]} maxBarSize={110} animationDuration={1000}>
+-              {D.map((d) => <Cell key={d.a} fill={d.a === "2021" ? C.rust : C.gray} />)}
+-              <LabelList dataKey="v" position="top" style={{ fontWeight: 800 }} formatter={(v: unknown) => n(Number(v))} />
+-            </Bar>
+-          </BarChart>
+-        </ResponsiveContainer>
+-      </div>
+-      <div className="bm-side">
+-        <div className="bm-box bm-coazucar"><h4>BLOQUE COAZÚCAR</h4>
+-          <p>El Decreto Supremo de la Ley N.° 31110 nunca se emitió.<br />Salto directo de 15 % a 29,5 %.</p></div>
+-        <div className="bm-box bm-laredo"><h4>LAREDO</h4>
+-          <p>Del régimen de la Ley N.° 27360 al régimen general.<br />Impuesto corriente +341 %.</p></div>
+-        <div className="bm-timeline">
+-          <span><b>2021</b>29,5 %</span>
+-          <i />
+-          <span className="end"><b>2025</b>escalonamiento alcanza el 25 %</span>
+-        </div>
+-      </div>
+-    </div>
+-  )
+-}
+diff --git a/src/benchmarking/E4Paramonga.tsx b/src/benchmarking/E4Paramonga.tsx
+deleted file mode 100644
+index 5b1e0f5..0000000
+--- a/src/benchmarking/E4Paramonga.tsx
++++ /dev/null
+@@ -1,47 +0,0 @@
+-import { useState } from "react"
+-import { C } from "./shared"
+-
+-/* E4 · ROIC de Paramonga: reportado vs. congelando el PPE en su nivel de 2020. Etiquetas de la lámina. */
+-const PAIRS = [
+-  { anio: "2022", rep: 7.01, cf: 14.1, dif: "+7,09 pp" },
+-  { anio: "2024", rep: 4.11, cf: 10.9, dif: "+6,79 pp" },
+-]
+-const W = 720, H = 380, L = 56, B = 40, T = 24
+-const y = (v: number) => T + (H - T - B) * (1 - v / 18)
+-const x = (i: number, side: 0 | 1) => L + 120 + i * 300 + side * 130
+-
+-export default function E4Paramonga() {
+-  const [on, setOn] = useState<number | null>(null)
+-  return (
+-    <div className="bm-two bm-two-e4">
+-      <svg viewBox={`0 0 ${W} ${H}`} className="bm-svg" role="img" aria-label="ROIC de Paramonga reportado y contrafactual">
+-        {[0, 2, 4, 6, 8, 10, 12, 14, 16, 18].map((t) => (
+-          <g key={t}><line x1={L} x2={W - 10} y1={y(t)} y2={y(t)} stroke={C.grid} /><text x={L - 8} y={y(t) + 4} textAnchor="end" fontSize="12" fill="#3d4a43">{t}%</text></g>
+-        ))}
+-        <text x={L + 20} y={y(16.6)} fontSize="12" fontWeight="700" fill={C.gray}>ROIC reportado</text>
+-        <text x={L + 190} y={y(17.2)} fontSize="12" fontWeight="700" fill={C.rust}>congelando el PPE</text>
+-        <text x={L + 190} y={y(16.2)} fontSize="12" fontWeight="700" fill={C.rust}>en su nivel de 2020</text>
+-        {PAIRS.map((p, i) => (
+-          <g key={p.anio} onMouseEnter={() => setOn(i)} onMouseLeave={() => setOn(null)} style={{ cursor: "pointer" }}>
+-            <line x1={x(i, 0)} y1={y(p.rep)} x2={x(i, 1)} y2={y(p.cf)} stroke={C.rust} strokeWidth={on === i ? 5 : 3.5} />
+-            <circle cx={x(i, 0)} cy={y(p.rep)} r={9} fill={C.gray} />
+-            <circle cx={x(i, 1)} cy={y(p.cf)} r={9} fill={C.rust} />
+-            <text x={x(i, 0)} y={y(p.rep) + 28} textAnchor="middle" fontWeight="700" fill={C.gray}>{String(p.rep.toFixed(2)).replace(".", ",")} %</text>
+-            <text x={x(i, 1)} y={y(p.cf) - 16} textAnchor="middle" fontWeight="700" fill={C.rust}>{String(p.cf.toFixed(2)).replace(".", ",")} %</text>
+-            <rect x={(x(i, 0) + x(i, 1)) / 2 - 38} y={(y(p.rep) + y(p.cf)) / 2 - 14} width="76" height="26" rx="6" fill="#fff" stroke={C.rust} />
+-            <text x={(x(i, 0) + x(i, 1)) / 2} y={(y(p.rep) + y(p.cf)) / 2 + 4} textAnchor="middle" fontWeight="800">{p.dif}</text>
+-            <text x={(x(i, 0) + x(i, 1)) / 2} y={H - 10} textAnchor="middle" fontWeight="800" fontSize="16">{p.anio}</text>
+-          </g>
+-        ))}
+-        <line x1={L} x2={L} y1={T} y2={H - B} stroke="#3b4540" />
+-        <line x1={L} x2={W - 10} y1={H - B} y2={H - B} stroke="#3b4540" />
+-      </svg>
+-      <div className="bm-box bm-sector bm-side-stats">
+-        <h4>Crecimiento del capital invertido 2014–2025</h4>
+-        <div className="bm-row"><span>Paramonga</span><b>+157,2 %</b></div>
+-        <div className="bm-row"><span>Sector</span><b>+42,4 %</b></div>
+-        <div className="bm-row"><span>Casa Grande</span><b>+4,2 %</b></div>
+-      </div>
+-    </div>
+-  )
+-}
+diff --git a/src/benchmarking/L01Tijera.tsx b/src/benchmarking/L01Tijera.tsx
+deleted file mode 100644
+index c29e671..0000000
+--- a/src/benchmarking/L01Tijera.tsx
++++ /dev/null
+@@ -1,67 +0,0 @@
+-import { useState } from "react"
+-import { n } from "./shared"
+-import {
+-  CartesianGrid, Legend, Line, LineChart, ReferenceDot, ResponsiveContainer,
+-  Tooltip, XAxis, YAxis,
+-} from "recharts"
+-
+-/* L01 · La tijera. Valores leídos de las coordenadas vectoriales del PDF (S/ miles).
+-   La brecha (PTN) de 2017, 2018, 2021 y 2025 coincide con las etiquetas de la lámina. */
+-const L01 = [
+-  { anio: 2015, fm: 444355, nof: 402103 },
+-  { anio: 2016, fm: 544650, nof: 481758 },
+-  { anio: 2017, fm: 459899, nof: 491143 },
+-  { anio: 2018, fm: 367772, nof: 502175 },
+-  { anio: 2019, fm: 423710, nof: 431919 },
+-  { anio: 2020, fm: 432421, nof: 440519 },
+-  { anio: 2021, fm: 578152, nof: 484616 },
+-  { anio: 2022, fm: 544995, nof: 584514 },
+-  { anio: 2023, fm: 408655, nof: 614307 },
+-  { anio: 2024, fm: 223930, nof: 643619 },
+-  { anio: 2025, fm: -60949, nof: 703412 },
+-]
+-
+-const GREEN = "#07523d"
+-const BROWN = "#a8532b"
+-const fmt = (v: number) => `S/ ${n(Math.round(v))}`
+-
+-type TipProps = { active?: boolean; label?: number; payload?: { payload: { fm: number; nof: number } }[] }
+-
+-function Tip({ active, label, payload }: TipProps) {
+-  if (!active || !payload?.length) return null
+-  const { fm, nof } = payload[0].payload
+-  const ptn = fm - nof
+-  return (
+-    <div className="bm-tip">
+-      <strong>{label}</strong>
+-      <span style={{ color: GREEN }}>Fondo de Maniobra: {fmt(fm)}</span>
+-      <span style={{ color: BROWN }}>NOF: {fmt(nof)}</span>
+-      <em>PTN: {ptn >= 0 ? "+" : "−"}{fmt(Math.abs(ptn))}</em>
+-    </div>
+-  )
+-}
+-
+-export default function L01Tijera() {
+-  const [hidden, setHidden] = useState<string[]>([])
+-  const toggle = (k: string) =>
+-    setHidden((h) => (h.includes(k) ? h.filter((x) => x !== k) : [...h, k]))
+-  return (
+-    <ResponsiveContainer width="100%" height={380}>
+-      <LineChart data={L01} margin={{ top: 16, right: 24, bottom: 8, left: 8 }}>
+-        <CartesianGrid stroke="#e6ebe7" vertical={false} />
+-        <XAxis dataKey="anio" tickLine={false} />
+-        <YAxis tickFormatter={(v) => (v / 1000).toLocaleString("es-PE")} width={56}
+-          label={{ value: "S/ millones", angle: -90, position: "insideLeft", offset: 4 }} />
+-        <Tooltip content={<Tip />} />
+-        <Legend onClick={(e) => toggle(String(e.dataKey))} wrapperStyle={{ cursor: "pointer" }} />
+-        <Line dataKey="fm" name="Fondo de Maniobra · lo que el sector tiene" stroke={GREEN}
+-          strokeWidth={3} dot={{ r: 3 }} hide={hidden.includes("fm")} animationDuration={1400} />
+-        <Line dataKey="nof" name="NOF · lo que su operación necesita" stroke={BROWN}
+-          strokeWidth={3} dot={{ r: 3 }} hide={hidden.includes("nof")} animationDuration={1400} />
+-        <ReferenceDot x={2017} y={459899} r={7} fill="none" stroke="#c0392b" strokeWidth={2} />
+-        <ReferenceDot x={2025} y={-60949} r={7} fill="none" stroke="#c0392b" strokeWidth={2} />
+-      </LineChart>
+-    </ResponsiveContainer>
+-  )
+-}
+-
+diff --git a/src/benchmarking/L02Modelo.tsx b/src/benchmarking/L02Modelo.tsx
+deleted file mode 100644
+index e72b177..0000000
+--- a/src/benchmarking/L02Modelo.tsx
++++ /dev/null
+@@ -1,37 +0,0 @@
+-import { useState } from "react"
+-
+-const OUT = [
+-  { k: "azucar", t: "AZÚCAR", bg: "#a8532b", fg: "#fff" },
+-  { k: "alcohol", t: "ALCOHOL / ETANOL", bg: "#c08c6c", fg: "#fff" },
+-  { k: "bagazo", t: "BAGAZO → COGENERACIÓN", bg: "#d6c4a3", fg: "#2c332f" },
+-]
+-
+-export default function L02Modelo() {
+-  const [on, setOn] = useState<string | null>(null)
+-  return (
+-    <div className="bm-flow">
+-      <div className="bm-flow-main">
+-        <p className="bm-flow-lab">ACTIVIDAD OPERATIVA</p>
+-        <div className="bm-flow-box">
+-          <div className="bm-node campo"><h4>CAMPO</h4><span>caña en pie<br />cosecha continua</span></div>
+-          <i className="bm-arrow">→</i>
+-          <div className="bm-node ingenio"><h4>INGENIO</h4><span>molienda ~365 días</span></div>
+-          <p className="bm-flow-zafra">Sin zafra. Sin entrezafra.</p>
+-        </div>
+-      </div>
+-      <i className="bm-arrow">→</i>
+-      <div className="bm-node jugo"><h4>JUGO</h4></div>
+-      <svg className="bm-fan" viewBox="0 0 70 200" aria-hidden="true">
+-        <path d="M2 100 C 35 100, 35 28, 66 28" /><path d="M2 100 L 66 100" /><path d="M2 100 C 35 100, 35 172, 66 172" />
+-      </svg>
+-      <div className="bm-flow-out">
+-        <p className="bm-flow-lab">La opcionalidad exige planta instalada</p>
+-        {OUT.map((o) => (
+-          <div key={o.k} className={`bm-out ${on === o.k ? "on" : ""}`} style={{ background: o.bg, color: o.fg }}
+-            onMouseEnter={() => setOn(o.k)} onMouseLeave={() => setOn(null)}>{o.t}</div>
+-        ))}
+-      </div>
+-      <p className="bm-flow-foot">NO OPERATIVO · inversiones en relacionadas · revaluación de activos · resultados financieros</p>
+-    </div>
+-  )
+-}
+diff --git a/src/benchmarking/L13Acida.tsx b/src/benchmarking/L13Acida.tsx
+deleted file mode 100644
+index c805690..0000000
+--- a/src/benchmarking/L13Acida.tsx
++++ /dev/null
+@@ -1,59 +0,0 @@
+-import { useState } from "react"
+-import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+-
+-/* L13 · Prueba ácida por empresa, 2025. Valores calculados desde las barras vectoriales del PDF
+-   y coincidentes con las etiquetas de la lámina. */
+-const DATA = [
+-  { empresa: "Paramonga", grupo: "No-Coazúcar", estandar: 1.4, estricta: 1.11 },
+-  { empresa: "Laredo", grupo: "No-Coazúcar", estandar: 1.07, estricta: 0.53 },
+-  { empresa: "Casa Grande", grupo: "Coazúcar", estandar: 0.6, estricta: 0.17 },
+-  { empresa: "Cartavio", grupo: "Coazúcar", estandar: 0.59, estricta: 0.17 },
+-  { empresa: "San Jacinto", grupo: "Coazúcar", estandar: 0.49, estricta: 0.15 },
+-]
+-const GRAY = "#6b7f72"
+-const BROWN = "#a8532b"
+-const f = (v: number) => v.toFixed(2).replace(".", ",")
+-
+-type TP = { active?: boolean; payload?: { payload: (typeof DATA)[number] }[] }
+-function Tip({ active, payload }: TP) {
+-  if (!active || !payload?.length) return null
+-  const d = payload[0].payload
+-  return (
+-    <div className="bm-tip">
+-      <strong>{d.empresa} · {d.grupo}</strong>
+-      <span style={{ color: GRAY }}>Estándar: {f(d.estandar)}</span>
+-      <span style={{ color: BROWN }}>Estricta: {f(d.estricta)}</span>
+-      <small>{d.estandar >= 1 ? "Cubre su pasivo corriente" : "No cubre su pasivo corriente"}</small>
+-    </div>
+-  )
+-}
+-
+-export default function L13Acida() {
+-  const [hidden, setHidden] = useState<string[]>([])
+-  const toggle = (k: string) => setHidden((h) => (h.includes(k) ? h.filter((x) => x !== k) : [...h, k]))
+-  return (
+-    <>
+-      <p className="bm-formula">
+-        Prueba Ácida = (Activo Corriente − Inventarios) / Pasivo Corriente · Estricta = también sin activo biológico
+-      </p>
+-      <ResponsiveContainer width="100%" height={380}>
+-        <BarChart data={DATA} margin={{ top: 24, right: 24, bottom: 8, left: 8 }} barGap={4}>
+-          <CartesianGrid stroke="#e6ebe7" vertical={false} />
+-          <XAxis dataKey="empresa" tickLine={false} />
+-          <YAxis domain={[0, 1.6]} width={44} tickFormatter={(v) => f(v)} />
+-          <Tooltip content={<Tip />} cursor={{ fill: "rgba(31,61,46,.06)" }} />
+-          <Legend onClick={(e) => toggle(String(e.dataKey))} wrapperStyle={{ cursor: "pointer" }} />
+-          <Bar dataKey="estandar" name="Prueba ácida estándar" fill={GRAY} radius={[10, 10, 0, 0]}
+-            hide={hidden.includes("estandar")} animationDuration={1000}>
+-            <LabelList dataKey="estandar" position="top" formatter={(v: unknown) => f(Number(v))} />
+-            {DATA.map((d) => <Cell key={d.empresa} fill={d.grupo === "Coazúcar" ? "#6b7f72" : GRAY} />)}
+-          </Bar>
+-          <Bar dataKey="estricta" name="Estricta (sin activo biológico)" fill={BROWN} radius={[10, 10, 0, 0]}
+-            hide={hidden.includes("estricta")} animationDuration={1000}>
+-            <LabelList dataKey="estricta" position="top" formatter={(v: unknown) => f(Number(v))} />
+-          </Bar>
+-        </BarChart>
+-      </ResponsiveContainer>
+-    </>
+-  )
+-}
+diff --git a/src/benchmarking/L15Costo.tsx b/src/benchmarking/L15Costo.tsx
+deleted file mode 100644
+index dd59ec8..0000000
+--- a/src/benchmarking/L15Costo.tsx
++++ /dev/null
+@@ -1,55 +0,0 @@
+-import { Bar, CartesianGrid, ComposedChart, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+-import { C, Chips, axisMiles, makeTip, n, useHidden, YEARS } from "./shared"
+-
+-/* L15 · Gastos financieros (S/ miles) y % del EBIT, 2014–2025; Deuda financiera / FCO (años), 2015–2025.
+-   Leídos del PDF; coinciden con las etiquetas (28 941; 33 131; 109 277; 47,61 %; 37,71 %; 1,68 y 6,38 años). */
+-const GF = [50934, 54131, 34076, 27150, 28941, 33536, 33131, 47456, 96566, 107605, 105317, 109277]
+-const PE = [27.79, 20.06, 8.52, 33.36, 47.61, 35.84, 11.28, 9.68, 15.19, 18.16, 20.24, 37.71]
+-const TOP = YEARS(2014, 2025).map((a, i) => ({ anio: a, gf: GF[i], pe: PE[i] }))
+-const YR = [3.51, 0.95, 1.85, 2.72, 1.68, 1.16, 2.6, 2.72, 2.53, 3.23, 6.38]
+-const BOT = YEARS(2015, 2025).map((a, i) => ({ anio: a, y: YR[i] }))
+-const T1 = makeTip((d) => (
+-  <>
+-    <strong>{d.anio}</strong>
+-    <span style={{ color: C.sand }}>Gastos financieros: S/ {n(d.gf)} miles</span>
+-    <span style={{ color: C.ink }}>Gastos financieros / EBIT: {n(d.pe, 2)} %</span>
+-  </>
+-))
+-const T2 = makeTip((d) => (<><strong>{d.anio}</strong><span>Deuda financiera / FCO: {n(d.y, 2)} años</span></>))
+-
+-export default function L15Costo() {
+-  const [hidden, toggle] = useHidden()
+-  return (
+-    <>
+-      <p className="bm-formula">En 2018 el sector tenía un problema de resultado con un balance sano; en 2025 lo tiene sobre un balance comprometido</p>
+-      <ResponsiveContainer width="100%" height={320}>
+-        <ComposedChart data={TOP} margin={{ top: 12, right: 12, bottom: 4, left: 8 }}>
+-          <CartesianGrid stroke={C.grid} vertical={false} />
+-          <XAxis dataKey="anio" tickLine={false} />
+-          <YAxis yAxisId="l" domain={[0, 120000]} width={52} tickFormatter={axisMiles} label={{ value: "S/ millones", angle: -90, position: "insideLeft", offset: 4 }} />
+-          <YAxis yAxisId="r" orientation="right" domain={[0, 60]} width={44} tickFormatter={(v) => `${v}%`} />
+-          <Tooltip content={<T1 />} cursor={{ fill: "rgba(9,43,35,.05)" }} />
+-          <Legend onClick={(e) => toggle(String(e.dataKey))} wrapperStyle={{ cursor: "pointer" }} />
+-          <Bar yAxisId="l" dataKey="gf" name="Gastos financieros" fill={C.sand} radius={[6, 6, 0, 0]} hide={hidden.includes("gf")} animationDuration={900} />
+-          <Line yAxisId="r" dataKey="pe" name="Gastos financieros / EBIT (%)" stroke={C.ink} strokeWidth={3} dot={{ r: 3 }} hide={hidden.includes("pe")} animationDuration={1300} />
+-        </ComposedChart>
+-      </ResponsiveContainer>
+-      <h4 className="bm-panel-h" style={{ marginTop: 14 }}>Deuda financiera / FCO (años)</h4>
+-      <p className="bm-panel-s">Años de caja operativa necesarios para repagar toda la deuda financiera · solo ejercicios con FCO publicado</p>
+-      <ResponsiveContainer width="100%" height={260}>
+-        <LineChart data={BOT} margin={{ top: 16, right: 24, bottom: 4, left: 8 }}>
+-          <CartesianGrid stroke={C.grid} vertical={false} />
+-          <XAxis dataKey="anio" tickLine={false} />
+-          <YAxis domain={[0, 7]} width={44} />
+-          <Tooltip content={<T2 />} />
+-          <Line dataKey="y" stroke={C.blue} strokeWidth={3} dot={{ r: 4, fill: C.blue }} animationDuration={1300} />
+-        </LineChart>
+-      </ResponsiveContainer>
+-      <Chips items={[
+-        { v: "1,68 → 6,38 años", k: "para repagar toda la deuda financiera con caja operativa", tone: "rust" },
+-        { v: "43,3 %", k: "del FCO sectorial 2025 se va en gastos financieros", tone: "rust" },
+-        { v: "× 3,78", k: "numerador 2025 frente a 2018, cuando el gasto era de solo S/ 28 941 miles y el EBIT colapsó" },
+-      ]} />
+-    </>
+-  )
+-}
+diff --git a/src/benchmarking/L16Roic.tsx b/src/benchmarking/L16Roic.tsx
+deleted file mode 100644
+index 4f9f295..0000000
+--- a/src/benchmarking/L16Roic.tsx
++++ /dev/null
+@@ -1,63 +0,0 @@
+-import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+-import { C, axisMiles, makeTip, n, sg, useHidden, YEARS } from "./shared"
+-
+-/* L16 · ROIC y WACC (%), EVA sectorial (S/ miles), 2014–2025. ROIC y WACC leídos del PDF (±0,01);
+-   EVA con las etiquetas exactas de la lámina. */
+-const ROIC = [4.5, 5.87, 8.56, 1.76, 1.34, 2.15, 6.79, 10.3, 11.89, 10.96, 8.79, 4.99]
+-const WACC = [9.49, 6.89, 7.43, 6.98, 5.28, 5.92, 5.13, 5.38, 9.55, 10.99, 8.15, 8.44]
+-const EVA = [-173865, -28163, 49020, -199769, -139354, -134816, 59803, 172956, 96755, 9658, 41524, -176309]
+-const D = YEARS(2014, 2025).map((a, i) => ({ anio: a, roic: ROIC[i], wacc: WACC[i], eva: EVA[i] }))
+-const T1 = makeTip((d) => (
+-  <>
+-    <strong>{d.anio}</strong>
+-    <span style={{ color: C.green }}>ROIC agregado: {n(d.roic, 2)} %</span>
+-    <span style={{ color: C.rust }}>WACC promedio: {n(d.wacc, 2)} %</span>
+-  </>
+-))
+-const T2 = makeTip((d) => (<><strong>{d.anio}</strong><span>EVA sectorial: S/ {sg(d.eva)} miles</span></>))
+-const SENS = [
+-  { k: "WACC −200 pb", v: -77509 },
+-  { k: "EVA 2025 base", v: -176309 },
+-  { k: "WACC +200 pb", v: -275109 },
+-]
+-
+-export default function L16Roic() {
+-  const [hidden, toggle] = useHidden()
+-  return (
+-    <div>
+-      <h4 className="bm-panel-h">Panel 1 · Rentabilidad y costo del capital</h4>
+-      <p className="bm-panel-s">ROIC agregado (NOPAT sectorial / Capital Invertido sectorial) frente al WACC promedio (media simple, indicador de tendencia, no insumo de cálculo)</p>
+-      <ResponsiveContainer width="100%" height={300}>
+-        <LineChart data={D} margin={{ top: 12, right: 20, bottom: 4, left: 8 }}>
+-          <CartesianGrid stroke={C.grid} vertical={false} />
+-          <XAxis dataKey="anio" tickLine={false} />
+-          <YAxis domain={[0, 15]} ticks={[0, 2.5, 5, 7.5, 10, 12.5, 15]} tickFormatter={(v) => `${v}%`} width={48} />
+-          <Tooltip content={<T1 />} />
+-          <Legend onClick={(e) => toggle(String(e.dataKey))} wrapperStyle={{ cursor: "pointer" }} />
+-          <Line dataKey="roic" name="ROIC agregado" stroke={C.green} strokeWidth={3} dot={{ r: 3 }} hide={hidden.includes("roic")} animationDuration={1300} />
+-          <Line dataKey="wacc" name="WACC promedio" stroke={C.rust} strokeWidth={2} strokeDasharray="6 4" dot={{ r: 3 }} hide={hidden.includes("wacc")} animationDuration={1300} />
+-        </LineChart>
+-      </ResponsiveContainer>
+-      <h4 className="bm-panel-h" style={{ marginTop: 18 }}>Panel 2 · Creación y destrucción de valor económico</h4>
+-      <p className="bm-panel-s">Suma algebraica de los EVA individuales · EVA sectorial en S/ miles · los dos paneles nunca se superponen: la brecha ROIC–WACC no equivale al EVA</p>
+-      <ResponsiveContainer width="100%" height={320}>
+-        <BarChart data={D} margin={{ top: 20, right: 20, bottom: 4, left: 8 }}>
+-          <CartesianGrid stroke={C.grid} vertical={false} />
+-          <XAxis dataKey="anio" tickLine={false} />
+-          <YAxis domain={[-220000, 200000]} width={52} tickFormatter={axisMiles} />
+-          <Tooltip content={<T2 />} cursor={{ fill: "rgba(9,43,35,.05)" }} />
+-          <ReferenceLine y={0} stroke="#3b4540" />
+-          <Bar dataKey="eva" radius={3} animationDuration={900}>
+-            {D.map((d) => <Cell key={d.anio} fill={d.eva < 0 ? C.rust : C.green} />)}
+-            <LabelList dataKey="eva" position="top" style={{ fontSize: 10 }} formatter={(v: unknown) => n(Number(v))} />
+-          </Bar>
+-        </BarChart>
+-      </ResponsiveContainer>
+-      <div className="bm-sens">
+-        <h4>SENSIBILIDAD · EVA 2025 (S/ miles)</h4>
+-        {SENS.map((s) => (<div key={s.k} className="bm-row"><span>{s.k}</span><b>{sg(s.v)}</b></div>))}
+-        <p>Cada punto de WACC mueve el EVA unos S/ 49 millones anuales. Con el 2.º mejor ROIC de la serie, 2022 apenas cubrió el costo de su capital. Sensibilidad sobre un Capital Invertido sectorial de S/ 4,94 mil millones.</p>
+-      </div>
+-    </div>
+-  )
+-}
+diff --git a/src/benchmarking/L17Refutacion.tsx b/src/benchmarking/L17Refutacion.tsx
+deleted file mode 100644
+index 45c962e..0000000
+--- a/src/benchmarking/L17Refutacion.tsx
++++ /dev/null
+@@ -1,14 +0,0 @@
+-export default function L17Refutacion() {
+-  return (
+-    <div className="bm-two">
+-      <div className="bm-box bm-sector bm-big">
+-        <h4>SI TENEMOS RAZÓN</h4>
+-        <p>el mismo daño operativo sobre dos balances distintos <b>debe producir consecuencias financieras distintas.</b></p>
+-      </div>
+-      <div className="bm-box bm-coazucar bm-big">
+-        <h4>SI NOS EQUIVOCAMOS</h4>
+-        <p>el mismo daño operativo sobre dos balances distintos <b>debe producir las mismas.</b></p>
+-      </div>
+-    </div>
+-  )
+-}

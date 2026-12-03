@@ -1,8 +1,5 @@
 import type { ReactNode } from "react"
-import L01Tijera from "./L01Tijera"
-import L02Modelo from "./L02Modelo"
 import L03Activo from "./L03Activo"
-import E1Ninos from "./E1Ninos"
 import L04Ciclo from "./L04Ciclo"
 import L05Nof from "./L05Nof"
 import L06Fco from "./L06Fco"
@@ -11,15 +8,9 @@ import L08Doble from "./L08Doble"
 import L09Desacople from "./L09Desacople"
 import E2Pandemia from "./E2Pandemia"
 import L10Espejismo from "./L10Espejismo"
-import E3Detonante from "./E3Detonante"
 import L11Caja from "./L11Caja"
 import L12Deuda from "./L12Deuda"
-import L13Acida from "./L13Acida"
 import L14Pasivo from "./L14Pasivo"
-import L15Costo from "./L15Costo"
-import L16Roic from "./L16Roic"
-import E4Paramonga from "./E4Paramonga"
-import L17Refutacion from "./L17Refutacion"
 import L18Control from "./L18Control"
 import L19Transversal from "./L19Transversal"
 import L20Discordancia from "./L20Discordancia"
@@ -52,33 +43,12 @@ function Chapter({ n, titulo, children }: { n: number; titulo: string; children:
 export default function Benchmarking() {
   return (
     <section className="bm-section" id="benchmarking">
-      <Chapter n={1} titulo="La tijera">
-        <ChartCard id="l01"
-          titulo="En 2014 a esta industria le sobraban S/ 155 millones para financiar su operación. En 2025 le faltan 764."
-          sub="Fondo de Maniobra y Necesidades Operativas de Fondos del sector sucroenergético, 2015–2025"
-          nota="Círculos rojos: primer cruce (2017, PTN −31 244) y brecha de 2025 (PTN −764 361). Haz clic en la leyenda para ocultar una serie. Serie 2014 excluida: la reclasificación del activo biológico rompe la comparabilidad. Elaboración propia sobre DATABASE.md · verificado contra E3FMNOF.md.">
-          <L01Tijera />
-        </ChartCard>
-      </Chapter>
-
-      <Chapter n={2} titulo="El capital atrapado">
-        <ChartCard id="l02"
-          titulo="Aquí la molienda no se detiene: el ingenio para sólo para repararse"
-          sub="Del campo al ingreso en una empresa sucroenergética peruana"
-          nota="Entrevista a Carlos Castro Serón, Gerente General de Perúcaña · validado en Etapa 2.">
-          <L02Modelo />
-        </ChartCard>
+      <Chapter n={1} titulo="Primer sistema: biológico y operativo">
         <ChartCard id="l03"
           titulo="Cuatro de cada diez soles del activo corriente del sector son caña que todavía está en el suelo"
           sub="Composición del activo corriente sectorial 2025 · total S/ 1 320 971 miles"
           nota="El activo biológico corriente es el activo más grande del sector y el menos líquido. Cuentas por cobrar, inventarios y resto se derivaron del ancho de los segmentos (≈). Elaboración propia sobre DATABASE.md.">
           <L03Activo />
-        </ChartCard>
-        <ChartCard id="e1"
-          titulo="Ningún fenómeno El Niño afectó igual a las cinco empresas y el térmico de 2023 dispersó al sector 3,4 veces más que el destructivo de 2017"
-          sub="Variación anual del activo biológico corriente por empresa"
-          nota="Asincronía geográfica documentada: Laredo absorbió su choque en 2015, el bloque Coazúcar en 2017, y Paramonga colapsó en 2018 por precio y no por clima. Elaboración propia sobre DATABASE.md.">
-          <E1Ninos />
         </ChartCard>
         <ChartCard id="l04"
           titulo="Nueve de cada diez días del ciclo transcurren en el campo pero la parte que el sector financia con recursos propios se multiplicó por 2,5"
@@ -92,15 +62,15 @@ export default function Benchmarking() {
           nota="2014 excluido: la reclasificación del activo biológico de no corriente a corriente rompe la comparabilidad. Definición canónica verificada 12/12 contra E3FMNOF.md. Valores en S/ miles.">
           <L05Nof />
         </ChartCard>
-      </Chapter>
-
-      <Chapter n={3} titulo="Resultado, caja y precio">
         <ChartCard id="l06"
           titulo="La contrapartida: once años consecutivos de caja operativa positiva sin una sola excepción · S/ 3 271 371 miles acumulados"
           sub="Flujo de Caja Operativo sectorial, 2015–2025"
           nota="55 observaciones empresa-año · 4 negativas, todas entre 2015 y 2018 · ninguna desde 2019.">
           <L06Fco />
         </ChartCard>
+      </Chapter>
+
+      <Chapter n={2} titulo="Segundo sistema: tomador de precios internacionales">
         <ChartCard id="l07"
           titulo="El sector no fija su precio: subió 77 % en tres años y devolvió 28 % en los dos siguientes"
           sub="Precio internacional del azúcar, 2020–2025"
@@ -126,18 +96,12 @@ export default function Benchmarking() {
         </ChartCard>
       </Chapter>
 
-      <Chapter n={4} titulo="Deuda y el espejismo de 2021">
+      <Chapter n={3} titulo="Tercer sistema: decisiones de estructura financiera">
         <ChartCard id="l10"
           titulo="El mejor año de capital de trabajo de toda la serie fue también el más peligroso"
           sub="La PTN se volvió positiva porque el sector tomó deuda de corto plazo y la dejó en caja"
           nota="En el punto exacto del ciclo monetario peruano en que el costo del dinero tocaba su mínimo histórico. Elaboración propia sobre DATABASE.md y Memorias 2021 (Etapa 2).">
           <L10Espejismo />
-        </ChartCard>
-        <ChartCard id="e3"
-          titulo="En 2021 el impuesto del sector se multiplicó por 3,45 en un solo ejercicio"
-          sub="Dos rutas regulatorias paralelas — y un escalonamiento que culmina en el peor año de la serie"
-          nota="Un cambio regulatorio de 2021 termina de manifestarse financieramente cuatro años después, en el año de peor rentabilidad y máximo apalancamiento. Fuente: DATABASE.md y Etapa 2.">
-          <E3Detonante />
         </ChartCard>
         <ChartCard id="l11"
           titulo="De cada 100 soles de caja operativa que produjo en once años, 87 salieron del balance hacia los accionistas"
@@ -151,41 +115,11 @@ export default function Benchmarking() {
           nota="La deuda financiera de corto plazo se multiplicó por 14,3 desde 2014. Por la ausencia de zafra, las NOF no se liberan en ningún momento del año. Elaboración propia sobre DATABASE.md.">
           <L12Deuda />
         </ChartCard>
-        <ChartCard id="l13"
-          titulo="Y si sacamos la caña en pie, que como vimos no se liquida ningún mes del año"
-          sub="Prueba Ácida por empresa, 2025 · dos definiciones"
-          nota="La definición estándar gobierna todo el resto del material. Esta sensibilidad, explícitamente rotulada, aparece una sola vez. Elaboración propia sobre DATABASE.md.">
-          <L13Acida />
-        </ChartCard>
         <ChartCard id="l14"
           titulo="No cambió el nivel de la deuda: cambió su naturaleza"
           sub="Composición del pasivo sectorial, 2014 frente a 2025"
           nota="Un pasivo comercial se paga con la operación. Un pasivo financiero se paga con caja, en fecha y con intereses, lo diga o no el ciclo del azúcar. Elaboración propia sobre DATABASE.md.">
           <L14Pasivo />
-        </ChartCard>
-        <ChartCard id="l15"
-          titulo="La deuda pasó de valer 1,7 años de caja operativa a valer 6,4 y 43 céntimos de cada sol que entra se van en intereses"
-          sub="Gastos financieros, peso sobre el EBIT y años de caja para repagar la deuda"
-          nota="Elaboración propia sobre DATABASE.md; ratios de FCO calculados solo para los ejercicios publicados en E3CCEFCO.md.">
-          <L15Costo />
-        </ChartCard>
-      </Chapter>
-
-      <Chapter n={5} titulo="Valor y pruebas">
-        <ChartCard id="l16"
-          titulo="Atravesó el mejor ciclo de precios en décadas y destruyó S/ 422 559 miles de valor económico"
-          sub="EVA positivo en solo 6 de 12 ejercicios · ROIC agregado entre 1,34 % (2018) y 11,89 % (2022)"
-          nota="Fuente: E3ROICEVA.md.">
-          <L16Roic />
-        </ChartCard>
-        <ChartCard id="e4"
-          titulo="El ROIC de Paramonga no cayó porque operara peor: cayó porque su denominador creció 157 % sin que creciera su capacidad"
-          nota="Las Memorias 2021 y 2022 atribuyen textualmente el incremento patrimonial de S/ 240 773 y S/ 262 703 miles al «Resultado de la Revaluación de nuestros terrenos agrícolas». Ese Excedente —S/ 768 828 miles, el 22,3 % del patrimonio sectorial— es lo único que impide que el sector cierre con más deuda que patrimonio: sin él, el D/E sería 111,29 %.">
-          <E4Paramonga />
-        </ChartCard>
-        <ChartCard id="l17"
-          titulo="¿Y si nos equivocamos?">
-          <L17Refutacion />
         </ChartCard>
         <ChartCard id="l18"
           titulo="Dos choques de naturaleza distinta produjeron el mismo daño operativo — y consecuencias financieras incomparables"
