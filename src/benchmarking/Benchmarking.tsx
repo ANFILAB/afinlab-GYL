@@ -14,6 +14,8 @@ import L14Pasivo from "./L14Pasivo"
 import L18Control from "./L18Control"
 import L19Transversal from "./L19Transversal"
 import L20Discordancia from "./L20Discordancia"
+import precioMayorista from "../assets/benchmarking/precio_mayorista_azucar_peru.jpg"
+import precioInternacional from "../assets/benchmarking/precio_internacional_azucar.jpg"
 
 type CardProps = { id: string; titulo: string; sub?: string; nota?: string; children: ReactNode }
 
@@ -81,6 +83,15 @@ export default function Benchmarking() {
           titulo="El mismo movimiento de precio infla el resultado y la necesidad de capital: no son dos efectos, es un efecto en dos estados financieros"
           nota="CVRAB = Cambio en el Valor Razonable de los Activos Biológicos. Elaboración propia sobre DATABASE.md.">
           <L08Doble />
+        </ChartCard>
+        <ChartCard id="l08b"
+          titulo="El precio que mueve el balance se forma afuera: el mercado mundial y el mayorista peruano se mueven juntos"
+          sub="Precios del azúcar, 2016–2025"
+          nota="Fuente: Midagri (Sisap) y Odepa. Elaboración: Midagri · Dirección de Estudios Económicos.">
+          <div className="bm-two">
+            <img src={precioMayorista} alt="Perú: evolución mensual de los precios mayoristas del azúcar, 2016-2025 (soles por kilogramo)" style={{ width: "100%", height: "auto" }} />
+            <img src={precioInternacional} alt="Mundo: precio internacional del azúcar, contratos N.° 5 y 11, 2016-2025 (dólares por tonelada)" style={{ width: "100%", height: "auto" }} />
+          </div>
         </ChartCard>
         <ChartCard id="l09"
           titulo="Resultado y caja son magnitudes independientes en esta industria: en 28 % de los años se movieron en direcciones opuestas"
