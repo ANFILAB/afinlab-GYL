@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import BenchmarkingPage from "./BenchmarkingPage"
 import SemillerosPage from "./SemillerosPage"
 import PreguntasPage from "./PreguntasPage"
-import PreciosAzucar from "./GraficosPrecios"
 import benchmarkingLogo from "./assets/logo-benchmarking.png"
 import afinlabGroup from "./assets/uploads/ddf74a6e-8365-41a7-87f3-b41a33687437.png"
 import afinlabLogo from "./assets/uploads/54d836c1-b60a-4fcc-b945-fc396cd3b6ee.png"
@@ -31,7 +30,7 @@ function scrollToSection(id: string) {
   document.querySelector(id)?.scrollIntoView({ behavior: "smooth" })
 }
 
-function Navbar({ active }: { active: "inicio" | "benchmarking" | "semilleros" | "preguntas" | "precios" }) {
+function Navbar({ active }: { active: "inicio" | "benchmarking" | "semilleros" | "preguntas" }) {
   return (
     <header className="navbar">
       <a className="brand" href="#inicio" aria-label="Benchmarking · Edición especial">
@@ -43,7 +42,6 @@ function Navbar({ active }: { active: "inicio" | "benchmarking" | "semilleros" |
         <a className={active === "benchmarking" ? "active" : undefined} href="#/benchmarking">Benchmarking</a>
         <a className={active === "semilleros" ? "active" : undefined} href="#/semilleros">Semilleros</a>
         <a className={active === "preguntas" ? "active" : undefined} href="#/preguntas">Preguntas</a>
-        <a className={active === "precios" ? "active" : undefined} href="#/precios">Precios</a>
       </nav>
     </header>
   )
@@ -106,16 +104,6 @@ function Home() {
   )
 }
 
-function PreciosPage() {
-  return (
-    <main className="site-shell" style={{ background: "#fff", color: "#1f2933", minHeight: "100vh" }}>
-      <Navbar active="precios" />
-      <section style={{ padding: "110px 24px 48px" }}>
-        <PreciosAzucar />
-      </section>
-    </main>
-  )
-}
 
 function useHashRoute() {
   const [hash, setHash] = useState(() => window.location.hash)
@@ -133,7 +121,6 @@ function App() {
   if (hash === "#/benchmarking") return <BenchmarkingPage nav={<Navbar active="benchmarking" />} />
   if (hash === "#/semilleros") return <SemillerosPage nav={<Navbar active="semilleros" />} />
   if (hash === "#/preguntas") return <PreguntasPage nav={<Navbar active="preguntas" />} />
-  if (hash === "#/precios") return <PreciosPage />
   return <Home />
 }
 
